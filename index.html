@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caleb Williams #301 — 2024 Prizm Rainbow Tracker</title>
+<style>
+:root {
+  --bg:#0b0d12; --panel:#141821; --panel2:#1b202b; --text:#f5f7fb;
+  --muted:#aeb6c5; --line:#2b3240; --accent:#ff8a00; --green:#35d07f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0a0c10,#11151d 55%,#0b0d12);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1250px;margin:auto;padding:28px 18px 50px}
+.hero{background:linear-gradient(135deg,#171c27,#11151d);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 12px 35px #0005}
+h1{margin:0 0 6px;font-size:clamp(25px,4vw,38px)}
+.sub{color:var(--muted);line-height:1.5}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;background:#252c39;color:#dbe2ed;font-size:12px;margin:5px 5px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.stat{background:#10141c;border:1px solid var(--line);border-radius:13px;padding:13px}
+.stat b{display:block;font-size:24px} .stat span{color:var(--muted);font-size:12px}
+.progress{height:10px;background:#252b35;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar{height:100%;width:0;background:var(--accent);transition:.2s}
+.controls{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr auto;gap:9px;margin:18px 0}
+input,select,button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}
+button{cursor:pointer} button:hover{background:var(--panel2)}
+button.primary{background:#222a36;border-color:#4b5668}
+.section{margin-top:22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:9px}
+.section h2{margin:0;font-size:20px} .section small{color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:950px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#171c25;color:#cbd3df;font-size:12px;position:sticky;top:0;z-index:1}
+td{font-size:13px} tr:last-child td{border-bottom:0}
+tr.owned{background:linear-gradient(90deg,#11251b55,#10141c00)}
+.name{font-weight:700} .alias{color:#9fa8b8;font-size:11px;margin-top:3px}
+.type{font-size:11px;padding:4px 7px;border-radius:999px;background:#252c39;display:inline-block}
+.ownedmark{color:var(--green);font-weight:700;font-size:12px}
+.check{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
+.sources{margin-top:24px;background:#10141b;border:1px solid var(--line);border-radius:14px;padding:15px;color:var(--muted);font-size:13px;line-height:1.55}
+.sources strong{color:var(--text)} .sources a{color:#9fc7ff}
+.note{color:#c3cad5;font-size:11px;line-height:1.35}
+.hidden{display:none}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Caleb Williams #301 — 2024 Panini Prizm Football Rainbow</h1>
+    <div class="sub">
+      Interactive long-term tracker for <b>base RC #301 only</b>. Inserts, autographs, memorabilia and Rookie Variations are excluded.
+      Checklist terminology is kept primary; common collector aliases are shown separately where useful.
+    </div>
+    <div>
+      <span class="badge">Card #301</span><span class="badge">Caleb Williams RC</span>
+      <span class="badge">63 checklist entries + verified Orange Disco entry</span>
+      <span class="badge">Orange Disco pre-checked</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="total">0</b><span>Total tracked</span></div>
+      <div class="stat"><b id="collected">0</b><span>Collected</span></div>
+      <div class="stat"><b id="remaining">0</b><span>Remaining</span></div>
+      <div class="stat"><b id="percent">0%</b><span>Complete</span><div class="progress"><div class="bar" id="bar"></div></div></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input id="search" placeholder="Search color, parallel, format, alias…">
+    <select id="format"><option value="">All formats</option></select>
+    <select id="kind"><option value="">All types</option><option>Base</option><option>Unnumbered</option><option>Numbered</option><option>1/1</option></select>
+    <select id="view"><option value="all">All cards</option><option value="needed">To collect</option><option value="owned">Collected</option></select>
+    <button class="primary" id="reset">Reset tracker</button>
+  </div>
+
+  <div class="section" id="neededSection">
+    <div class="section-head"><h2>To Collect</h2><small id="neededCount"></small></div>
+    <div class="table-wrap"><table><thead><tr>
+      <th>✓</th><th>Parallel</th><th>Color</th><th>Print run</th><th>Configuration</th><th>Type</th><th>Source / notes</th>
+    </tr></thead><tbody id="neededBody"></tbody></table></div>
+  </div>
+
+  <div class="section" id="ownedSection">
+    <div class="section-head"><h2>Collected</h2><small id="ownedCount"></small></div>
+    <div class="table-wrap"><table><thead><tr>
+      <th>✓</th><th>Parallel</th><th>Color</th><th>Print run</th><th>Configuration</th><th>Type</th><th>Source / notes</th>
+    </tr></thead><tbody id="ownedBody"></tbody></table></div>
+  </div>
+
+  <div class="sources">
+    <strong>Research notes</strong><br>
+    The core #301 checklist was cross-checked against Beckett, Checklist Insider, Breakninja, Checklistcenter and Sports Card Investor/SportsCardsPro.
+    Beckett identifies #301 as Caleb Williams and lists the 2024 rookie parallel families and serial runs; Breakninja gives the #301-specific parallel rows and print runs.
+    SportsCardsPro additionally verifies the Orange Disco #301 entry and current No Huddle color cards in its product database.
+    <br><br>
+    <strong>Important naming rule:</strong> “No Huddle Blue/Red/Purple/Pink/Neon Green” are the checklist names. Collectors and marketplace listings often call these “Blue Disco,” “Red Disco,” etc.; the tracker does not treat those aliases as separate extra cards.
+    “Orange Disco” is tracked separately because #301 is explicitly identified that way in the No Huddle product database and marketplace product records.
+    <br><br>
+    This tracker intentionally does <b>not</b> invent print runs for unnumbered parallels.
+  </div>
+</div>
+
+<script>
+const cards = [{"name": "Base", "color": "—", "print_run": "Unnumbered", "format": "Base", "type": "Base", "alias": "", "source": "Beckett; Checklist Insider", "note": ""}, {"name": "Black and Red Checker Prizms", "color": "Black/Red", "print_run": "Unnumbered", "format": "Retail/SSP", "type": "Unnumbered", "alias": "", "source": "Beckett; Checklist Insider", "note": ""}, {"name": "Black and White Checker Prizms", "color": "Black/White", "print_run": "Unnumbered", "format": "Retail", "type": "Unnumbered", "alias": "", "source": "Beckett; Cardsmiths Breaks", "note": ""}, {"name": "Blue Prizms", "color": "Blue", "print_run": "Unnumbered", "format": "Retail/SSP", "type": "Unnumbered", "alias": "", "source": "Beckett; Sports Card Investor", "note": ""}, {"name": "Choice Blue, Yellow and Green Prizms", "color": "Blue/Yellow/Green", "print_run": "Unnumbered", "format": "Choice", "type": "Unnumbered", "alias": "", "source": "Beckett; Checklist Insider", "note": ""}, {"name": "Choice Tiger Stripe Prizms", "color": "Tiger Stripe", "print_run": "Unnumbered", "format": "Choice", "type": "Unnumbered", "alias": "", "source": "Beckett; Checklist Insider", "note": ""}, {"name": "Disco Prizms", "color": "Disco", "print_run": "Unnumbered", "format": "Retail/Disco", "type": "Unnumbered", "alias": "", "source": "Beckett; Sports Card Investor", "note": ""}, {"name": "Green Prizms", "color": "Green", "print_run": "Unnumbered", "format": "Retail", "type": "Unnumbered", "alias": "", "source": "Beckett; Cardsmiths Breaks", "note": ""}, {"name": "Green Ice Prizms", "color": "Green Ice", "print_run": "Unnumbered", "format": "Retail", "type": "Unnumbered", "alias": "", "source": "Beckett; Cardsmiths Breaks", "note": ""}, {"name": "Green Wave Prizms", "color": "Green Wave", "print_run": "Unnumbered", "format": "Retail", "type": "Unnumbered", "alias": "", "source": "Beckett; Checklist Insider", "note": ""}, {"name": "Lazer Prizms", "color": "Lazer", "print_run": "Unnumbered", "format": "Blaster", "type": "Unnumbered", "alias": "", "source": "Beckett; Figoca", "note": ""}, {"name": "Neon Green Pulsar Prizms", "color": "Neon Green Pulsar", "print_run": "Unnumbered", "format": "Mega", "type": "Unnumbered", "alias": "", "source": "Beckett; Figoca", "note": ""}, {"name": "No Huddle Prizms", "color": "No Huddle", "print_run": "Unnumbered", "format": "No Huddle", "type": "Unnumbered", "alias": "", "source": "Beckett; Checklistcenter", "note": ""}, {"name": "Orange Ice Prizms", "color": "Orange Ice", "print_run": "Unnumbered", "format": "Retail", "type": "Unnumbered", "alias": "", "source": "Beckett; Checklist Insider", "note": ""}, {"name": "Pink Prizms", "color": "Pink", "print_run": "Unnumbered", "format": "Retail", "type": "Unnumbered", "alias": "", "source": "Beckett; Checklist Insider", "note": ""}, {"name": "Pink Wave Prizms", "color": "Pink Wave", "print_run": "Unnumbered", "format": "Retail", "type": "Unnumbered", "alias": "", "source": "Beckett; Checklist Insider", "note": ""}, {"name": "Press Proof Prizms", "color": "Press Proof", "print_run": "Unnumbered", "format": "SSP", "type": "Unnumbered", "alias": "", "source": "Beckett; Sports Card Investor", "note": ""}, {"name": "Purple Pulsar Prizms", "color": "Purple Pulsar", "print_run": "Unnumbered", "format": "Retail", "type": "Unnumbered", "alias": "", "source": "Beckett; Checklist Insider", "note": ""}, {"name": "Red Prizms", "color": "Red", "print_run": "Unnumbered", "format": "Retail/SSP", "type": "Unnumbered", "alias": "", "source": "Beckett; Sports Card Investor", "note": ""}, {"name": "Red Sparkle Prizms", "color": "Red Sparkle", "print_run": "Unnumbered", "format": "Retail/SSP", "type": "Unnumbered", "alias": "", "source": "Beckett; Sports Card Investor", "note": ""}, {"name": "Red, White and Blue Prizms", "color": "Red/White/Blue", "print_run": "Unnumbered", "format": "Retail", "type": "Unnumbered", "alias": "", "source": "Beckett; SportsCardsPro", "note": ""}, {"name": "Silver Prizms", "color": "Silver", "print_run": "Unnumbered", "format": "Retail/Hobby", "type": "Unnumbered", "alias": "", "source": "Beckett; Checklistcenter", "note": ""}, {"name": "Snakeskin Prizms", "color": "Snakeskin", "print_run": "Unnumbered", "format": "SSP", "type": "Unnumbered", "alias": "", "source": "Beckett; Sports Card Investor", "note": ""}, {"name": "White Sparkle Prizms", "color": "White Sparkle", "print_run": "Unnumbered", "format": "SSP", "type": "Unnumbered", "alias": "", "source": "Beckett; Sports Card Investor", "note": ""}, {"name": "Pandora Prizms", "color": "Pandora", "print_run": "/400", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Orange Prizms", "color": "Orange", "print_run": "/249", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Blue Wave Prizms", "color": "Blue Wave", "print_run": "/230", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Purple Ice Prizms", "color": "Purple Ice", "print_run": "/225", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Hyper Prizms", "color": "Hyper", "print_run": "/180", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Red Wave Prizms", "color": "Red Wave", "print_run": "/149", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Purple Prizms", "color": "Purple", "print_run": "/125", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Blue Ice Prizms", "color": "Blue Ice", "print_run": "/99", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "No Huddle Blue Prizms", "color": "Blue", "print_run": "/99", "format": "No Huddle", "type": "Numbered", "alias": "Blue Disco", "source": "Beckett; Breakninja", "note": "Often marketed as Blue Disco; checklist terminology is No Huddle Blue Prizms."}, {"name": "Purple Wave Prizms", "color": "Purple Wave", "print_run": "/99", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Blue Sparkle Prizms", "color": "Blue Sparkle", "print_run": "/96", "format": "Retail/SSP", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Green Scope Prizms", "color": "Green Scope", "print_run": "/75", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "No Huddle Red Prizms", "color": "Red", "print_run": "/75", "format": "No Huddle", "type": "Numbered", "alias": "Red Disco", "source": "Beckett; Breakninja", "note": "Often marketed as Red Disco; checklist terminology is No Huddle Red Prizms."}, {"name": "Orange Wave Prizms", "color": "Orange Wave", "print_run": "/60", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "No Huddle Purple Prizms", "color": "Purple", "print_run": "/49", "format": "No Huddle", "type": "Numbered", "alias": "Purple Disco", "source": "Beckett; SportsCardsPro", "note": "Often marketed as Purple Disco; checklist terminology is No Huddle Purple Prizms."}, {"name": "Purple Power Prizms", "color": "Purple Power", "print_run": "/49", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Red and Yellow Prizms", "color": "Red/Yellow", "print_run": "/44", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Red Shimmer Prizms", "color": "Red Shimmer", "print_run": "/35", "format": "FOTL / Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": " FOTL status is supported by #301 market listings; the master checklist uses the same parallel name."}, {"name": "White Prizms", "color": "White", "print_run": "/35", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Blue Shimmer Prizms", "color": "Blue Shimmer", "print_run": "/25", "format": "FOTL / Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": " FOTL status is supported by #301 market listings; the master checklist uses the same parallel name."}, {"name": "Navy Camo Prizms", "color": "Navy Camo", "print_run": "/25", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "No Huddle Pink Prizms", "color": "Pink", "print_run": "/25", "format": "No Huddle", "type": "Numbered", "alias": "Pink Disco", "source": "Beckett; Breakninja", "note": "Often marketed as Pink Disco; checklist terminology is No Huddle Pink Prizms."}, {"name": "Gold Sparkle Prizms", "color": "Gold Sparkle", "print_run": "/24", "format": "Retail/SSP", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Choice Red Prizms", "color": "Red", "print_run": "/20", "format": "Choice", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Choice Cherry Blossom Prizms", "color": "Cherry Blossom", "print_run": "/15", "format": "Choice", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Forest Camo Prizms", "color": "Forest Camo", "print_run": "/15", "format": "FOTL / Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": " #301 FOTL listings identify this as the /15 Camo/Forest Camo parallel."}, {"name": "Choice Blue Prizms", "color": "Blue", "print_run": "/14", "format": "Choice", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Choice Gold Prizms", "color": "Gold", "print_run": "/10", "format": "Choice", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Gold Prizms", "color": "Gold", "print_run": "/10", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Gold Shimmer Prizms", "color": "Gold Shimmer", "print_run": "/10", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Gold Wave Prizms", "color": "Gold Wave", "print_run": "/10", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckninja", "note": ""}, {"name": "No Huddle Neon Green Prizms", "color": "Neon Green", "print_run": "/10", "format": "No Huddle", "type": "Numbered", "alias": "Neon Green Disco", "source": "Beckett; Breakninja", "note": "Often marketed as Neon Green/Green Disco; checklist terminology is No Huddle Neon Green Prizms."}, {"name": "Green Sparkle Prizms", "color": "Green Sparkle", "print_run": "/8", "format": "Retail/SSP", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Gold Vinyl Prizms", "color": "Gold Vinyl", "print_run": "/5", "format": "Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Green Shimmer Prizms", "color": "Green Shimmer", "print_run": "/5", "format": "FOTL / Hobby", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": " FOTL status is supported by #301 market listings; the master checklist uses the same parallel name."}, {"name": "White Knight Prizms", "color": "White Knight", "print_run": "/3", "format": "Hobby/SSP", "type": "Numbered", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Black Finite Prizms", "color": "Black", "print_run": "1/1", "format": "Hobby", "type": "1/1", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Black Shimmer Prizms", "color": "Black Shimmer", "print_run": "1/1", "format": "Hobby", "type": "1/1", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Choice Nebula Prizms", "color": "Nebula", "print_run": "1/1", "format": "Choice", "type": "1/1", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Stars Black Prizms", "color": "Black Stars", "print_run": "1/1", "format": "Hobby/SSP", "type": "1/1", "alias": "", "source": "Beckett; Breakninja", "note": ""}, {"name": "Orange Disco Prizms", "color": "Orange Disco", "print_run": "Unnumbered", "format": "No Huddle / Disco", "type": "Unnumbered", "alias": "", "source": "SportsCardsPro; eBay product database", "note": "Verified #301 No Huddle/Disco card in current card databases and completed listings; not separately enumerated in the Beckett master checklist."}];
+const initialOwned = ["Orange Disco Prizms"];
+const KEY = "caleb301_prizm_rainbow_v1";
+let owned = JSON.parse(localStorage.getItem(KEY) || "null");
+if (!owned) owned = Object.fromEntries(cards.map(c => [c.name, initialOwned.includes(c.name)]));
+const $ = id => document.getElementById(id);
+
+function save() { localStorage.setItem(KEY, JSON.stringify(owned)); }
+function matches(c) {
+  const q = $("search").value.toLowerCase().trim();
+  const f = $("format").value, k = $("kind").value;
+  const hay = [c.name,c.color,c.print_run,c.format,c.type,c.alias,c.source,c.note].join(" ").toLowerCase();
+  return (!q || hay.includes(q)) && (!f || c.format === f) && (!k || c.type === k);
+}
+function row(c) {
+  const tr = document.createElement("tr");
+  if (owned[c.name]) tr.className = "owned";
+  tr.innerHTML = `
+    <td><input class="check" type="checkbox" ${owned[c.name] ? "checked" : ""} aria-label="Mark ${c.name} collected"></td>
+    <td><div class="name">${escapeHtml(c.name)}</div>${c.alias ? `<div class="alias">Collector alias: ${escapeHtml(c.alias)}</div>` : ""}</td>
+    <td>${escapeHtml(c.color)}</td>
+    <td>${escapeHtml(c.print_run)}</td>
+    <td>${escapeHtml(c.format)}</td>
+    <td><span class="type">${escapeHtml(c.type)}</span></td>
+    <td><div>${escapeHtml(c.source)}</div>${c.note ? `<div class="note">${escapeHtml(c.note)}</div>` : ""}</td>`;
+  tr.querySelector("input").addEventListener("change", e => {
+    owned[c.name] = e.target.checked; save(); render();
+  });
+  return tr;
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+}
+function render() {
+  const filtered = cards.filter(matches);
+  const needed = filtered.filter(c => !owned[c.name]);
+  const got = filtered.filter(c => owned[c.name]);
+  $("neededBody").replaceChildren(...needed.map(row));
+  $("ownedBody").replaceChildren(...got.map(row));
+  $("neededCount").textContent = `${needed.length} shown`;
+  $("ownedCount").textContent = `${got.length} shown`;
+
+  const total = cards.length, count = cards.filter(c => owned[c.name]).length;
+  $("total").textContent = total;
+  $("collected").textContent = count;
+  $("remaining").textContent = total-count;
+  const pct = total ? Math.round(count/total*100) : 0;
+  $("percent").textContent = pct + "%";
+  $("bar").style.width = pct + "%";
+
+  const v = $("view").value;
+  $("neededSection").classList.toggle("hidden", v === "owned");
+  $("ownedSection").classList.toggle("hidden", v === "needed");
+}
+[...new Set(cards.map(c => c.format))].sort().forEach(f => {
+  const o=document.createElement("option"); o.value=f; o.textContent=f; $("format").appendChild(o);
+});
+["search","format","kind","view"].forEach(id => $(id).addEventListener("input", render));
+$("reset").addEventListener("click", () => {
+  if (confirm("Reset the tracker? Orange Disco will be restored as collected.")) {
+    owned = Object.fromEntries(cards.map(c => [c.name, initialOwned.includes(c.name)]));
+    save(); render();
+  }
+});
+render();
+</script>
+</body>
+</html>
